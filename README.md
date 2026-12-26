@@ -48,7 +48,7 @@ These scripts were written for Windows and have **not been executed on Windows y
 during development (Linux):
 
 ```bash
-cd service && python -m pytest -q                 # 125 service tests + 8 browser tests (133)
+cd service && python -m pytest -q                 # 143 service tests + 8 browser tests (151)
 cd ui && npm ci && npm test && npm run build      # 7 unit tests, type-check, build
 cd service && python -m argus                     # start the service and open the app
 python -m argus.tools.perf_check                  # measure processing cost on this machine
@@ -72,6 +72,7 @@ the service's first output line.
 | `packaging`, `scripts`, `.github/workflows` | Frozen-service recipe, Windows scripts, CI |
 | `samples` | A simulated session (JSON + PDF), a real v0.1 export, synthetic bridge captures. All labelled |
 | `validation` | Scripts that replay public recordings of real pulse, faces and speech through the same processors, and a simulated interview. The recordings are fetched, never committed ([results](docs/VALIDATION-RECORDED-DATA.md)) |
+| `docs/NEXUS-LINK.md` | Filing an interview record with a SENTORIN NEXUS case: what is sent (prompts, answers, notes, consent) and what never is (any measurement) |
 | `legacy/v0.1` | The original v0.1, untouched and still runnable on its own |
 | `docs` | [Checklist](docs/CHECKLIST.md) · [Architecture](docs/ARCHITECTURE.md) · [Algorithms](docs/ALGORITHMS.md) · [Hardware](docs/HARDWARE.md) · [Serial protocol](docs/SERIAL-PROTOCOL.md) · [Performance](docs/PERFORMANCE.md) · [Filter comparison](docs/PPG-FILTER-COMPARISON.md) · [Models](docs/MODELS.md) · [Troubleshooting](docs/TROUBLESHOOTING.md) · [Release checklist](docs/RELEASE-CHECKLIST.md) |
 
@@ -82,7 +83,7 @@ and microphone; camera frames are analysed for landmark geometry and discarded, 
 and pitch-periodicity numbers before it leaves the page. No raw audio or video is recorded. Sessions live in memory; saving is optional,
 needs the participant's consent, and stores only derived measurements, encrypted. **Withdraw & clear** stops capture
 and discards the session in one action. Reports you export are ordinary files in the place you chose: ARGUS cannot
-delete or recall them. There is no telemetry and no network use beyond the loopback address.
+delete or recall them. There is no telemetry and no network use beyond the loopback address, with one exception that only happens when you press Send: filing an interview record (no measurements) with a SENTORIN NEXUS case ([details](docs/NEXUS-LINK.md)).
 
 ## Coming from v0.1
 

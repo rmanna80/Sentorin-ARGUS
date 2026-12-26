@@ -25,6 +25,7 @@ _dirs = [a for a in sys.argv[1:] if not a.startswith("--")]
 OUT = Path(_dirs[0] if _dirs else WORK / "interview" / "run")
 OUT.mkdir(parents=True, exist_ok=True)
 PY, PORT, TOKEN = sys.executable, 8791, "interview-sim-token-abcdefghijkl"
+LINK = json.loads(os.environ["ARGUS_SIM_NEXUS"]) if os.environ.get("ARGUS_SIM_NEXUS") else None   # {"address", "email", "case_reference_file"}; see nexus_link_e2e.py
 MIC_LEAD_S = 12.0          # Begin is pressed this long after the microphone opens, so the audio schedule lines up with the prompts
 TEMPLATE = {"schema": "argus.template", "version": 1, "id": "interview-sim", "name": "Interview (simulated)",
             "description": "Baselines, three spoken questions, a yes/no question, memory and arithmetic prompts, an item series.",
@@ -95,11 +96,17 @@ def main():
             page.wait_for_selector("#start-live")
             page.select_option("#live-template", "interview-sim")
             page.fill("#pseudonym", "P-INT01")
+            if LINK:                                                   # the interview is for a NEXUS case: load its reference
+                page.set_input_files("#case-ref", LINK["case_reference_file"])
+                page.wait_for_selector("#case-ref-loaded")
             page.click("#start-live")
             page.wait_for_selector("#grant")
             for ch in ("camera", "audio", "pulse"):
                 page.set_checked(f"#use-{ch}", True)
             page.check("#agree")
+            if LINK:
+                page.check("#opt-case-record")                         # the participant agrees to an interview record for the case
+                shot("01b-consent-case-record")
             if page.locator("#opt-persistence").count():
                 page.check("#opt-persistence")                       # the participant agrees to the session being saved
             shot("01-consent")
@@ -178,6 +185,19 @@ def main():
             (OUT / "session.json").write_text(json.dumps(doc, indent=1))
             for kind, ext in (("json", "json"), ("csv", "csv"), ("html", "html"), ("pdf", "pdf")):
                 (OUT / f"report.{ext}").write_bytes(call(f"/api/export/{kind}", raw=True))
+            if LINK:                                                   # file the interview record with the case, through the page
+                (OUT / "interview-record.json").write_bytes(call("/api/export/interview-record", raw=True))
+                page.click("#nexus-open"); page.wait_for_selector("#nexus-preview", state="attached")
+                page.fill("#nexus-address", LINK["address"]); page.fill("#nexus-email", LINK["email"])
+                page.fill("#nexus-password", os.environ["ARGUS_SIM_NEXUS_PASSWORD"]); page.fill("#nexus-by", "Det. E2E")
+                page.check("#nexus-confirm"); page.click("#nexus-send-btn")
+                page.wait_for_selector("#nexus-done, #nexus-error", timeout=60000)
+                timing["nexus"] = {"done": page.locator("#nexus-done").inner_text() if page.locator("#nexus-done").count() else None,
+                                   "error": page.locator("#nexus-error").inner_text() if page.locator("#nexus-error").count() else None,
+                                   "password_field_after": page.input_value("#nexus-password")}
+                page.locator("#nexus-link").scroll_into_view_if_needed(); shot("06-sent-to-nexus")
+                if timing["nexus"]["error"]:
+                    problems.append("NEXUS send: " + timing["nexus"]["error"])
             if page.locator("#save-history:not([disabled])").count():
                 page.click("#save-history"); page.wait_for_timeout(800)
                 timing["saved_to_history"] = len(call("/api/history").get("sessions", []))

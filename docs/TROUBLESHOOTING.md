@@ -38,6 +38,9 @@
 | My own questions are counted as the participant speaking | The microphone cannot tell voices apart | Hold **Hold while you speak** (or the V key) while you talk; that stretch is left out |
 | Typing shows up as a little voice activity | About one block in twelve of keyboard noise passes the voice check, more right next to speech | Avoid typing during spoken answers; add notes between prompts |
 | First sound says “already speaking” | The participant was still talking when the prompt appeared | Expected: no onset time is given for that prompt |
+| “The participant did not agree to an interview record…” | The case-record option was not ticked at consent | Nothing to fix afterwards: the record cannot be made for that session. The ordinary reports still export |
+| NEXUS says the record “was made for a different case” | The case reference loaded in ARGUS belongs to another case | Upload it to the case it names. A reference cannot be changed after the session |
+| “Plain http is only accepted for NEXUS on this computer” | The NEXUS address is another machine without https | Use the server's https address, or save the record file and upload it in NEXUS |
 | Speaking rate is always unavailable | No local speech model is installed | Expected. See `MODELS.md` |
 
 **Reset everything in this folder:** `scripts\Repair.ps1`. **Remove:** `scripts\Uninstall.ps1` (add `-RemoveData` to

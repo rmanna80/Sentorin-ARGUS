@@ -16,7 +16,7 @@ Maintained against `ARGUS-Master-Prompt.md`, section by section. Last updated 20
 | **Blocked** | Cannot be completed without the named dependency |
 | **Device-verified** | Checked on a physical device. **Nothing in this release has this status.** |
 
-Evidence: 125 service tests + 8 browser tests, two of which run the real face model on a scripted camera video (`service/tests`, 133 passing on Linux, Python 3.12), 7 UI unit tests, UI type-check and build,
+Evidence: 143 service tests + 8 browser tests, two of which run the real face model on a scripted camera video (`service/tests`, 151 passing on Linux, Python 3.12), 7 UI unit tests, UI type-check and build,
 v0.1's own three checks run unmodified, a frozen-service smoke test (Linux), the measurements in `PERFORMANCE.md` and `PPG-FILTER-COMPARISON.md`, the recorded-data checks in
 `VALIDATION-RECORDED-DATA.md`, and a simulated 2½-minute interview driven through the real app in Chromium (twelve runs).
 Nothing here was run on Windows or with a real camera, microphone or sensor.
@@ -182,7 +182,7 @@ Nothing here was run on Windows or with a real camera, microphone or sensor.
 
 | Requirement | Status | Evidence / note |
 |---|---|---|
-| Local processing only | Fixture-tested | Loopback bind; no outbound connection |
+| Local processing only | Fixture-tested | Loopback bind; no outbound connection during a session (`test_no_outbound_network…`). The one outbound call that exists is the operator's explicit send of an interview record to NEXUS (section 7b) |
 | Consent scoped to devices, transcription, persistence | Fixture-tested + browser-tested | Unconsented input refused; saving refused without persistence consent |
 | Active capture shown continuously | Browser-tested | Header indicator |
 | Hidden or minimized → stop, explicit restart | Fixture-tested + browser-tested | Browser test dispatches the visibility event. **Real minimize on Windows is unverified** |
@@ -252,6 +252,18 @@ Nothing here was run on Windows or with a real camera, microphone or sensor.
 | Camera delivery fell to ~7 frames/s in three of the first eight interview runs | Fixed, browser-tested (headless Chromium only) | Cause measured: `canvas.toBlob` waits for main-thread idle time. Frames are now encoded in a worker (`ui/public/frame-encoder.js`); four further runs held 15 frames/s. The eight browser tests pass on the new path. **Not checked in Edge or WebView2** |
 | Typing next to speech counted as voice for about a second | **Open, known limit** | About 8 % of typing blocks pass the voice check. Stricter settings were tried and lose as much speech as they remove typing (`VALIDATION-RECORDED-DATA.md`) |
 | Larger labelled sets (BIDMC, PPG-DaLiA, UBFC, a blink set), more faces | **Blocked: hosts not reachable here** | Allow PhysioNet/Zenodo in the environment, or run `validation/` on a machine that can reach them |
+
+## 7b. Link to SENTORIN NEXUS (added 2026-12-25)
+
+| Item | Status | Evidence / note |
+|---|---|---|
+| Interview record: prompts, on-screen answers, notes, consent, times; no measurements | Fixture-tested | `nexus_link.py` whitelist + scan; `test_the_record_holds_what_was_asked_and_noted_and_nothing_measured`, `test_a_leak_into_the_record_is_an_error_not_a_quiet_extra_field` |
+| Participant's separate yes for a case record | Fixture-tested | Consent option, off by default; `test_a_record_of_a_real_session_needs_the_participants_yes`, `test_the_api_refuses_a_record_the_participant_did_not_agree_to` |
+| Case reference from NEXUS on a session | Fixture-tested | `test_a_case_reference_is_checked_and_reduced` |
+| Send to NEXUS: explicit, confirmed, this computer or https only, password never kept, no redirect, no sign-out of the user's browser | Fixture-tested against a stand-in NEXUS | `test_send_signs_in_uploads_one_file_and_does_not_sign_the_user_out`, `test_send_handles_the_second_sign_in_step_refusals_and_redirects`, `test_only_this_computer_or_https_is_accepted_as_a_nexus_address` |
+| Whole path with a real NEXUS: simulated interview, sent from the page, read on NEXUS's pages, refusals | Browser-tested (hand-run script, Linux, one computer) | `validation/nexus_link_e2e.py`: 16 of 16 checks |
+| Home, consent and review screens for the link | Browser-exercised by that script | **No test in `pytest` drives these screens** |
+| NEXUS over https on another machine; authenticator code against a real NEXUS; Windows | **Not tested** | |
 
 ## 8. Execution order
 

@@ -1,0 +1,69 @@
+{
+ "checks": [
+  {
+   "name": "NEXUS issues a case reference holding the number and ID only",
+   "ok": true
+  },
+  {
+   "name": "the ARGUS page reported the record as filed",
+   "ok": true
+  },
+  {
+   "name": "the password field was emptied after sending",
+   "ok": true
+  },
+  {
+   "name": "exactly one item arrived in the case",
+   "ok": true
+  },
+  {
+   "name": "NEXUS read it as an interview record with nothing to review",
+   "ok": true
+  },
+  {
+   "name": "what NEXUS holds is what ARGUS showed in its preview",
+   "ok": true
+  },
+  {
+   "name": "no measurement reached NEXUS",
+   "ok": true
+  },
+  {
+   "name": "custody shows who filed it and how",
+   "ok": true
+  },
+  {
+   "name": "the interview is on the case timeline once, with its start and end",
+   "ok": true
+  },
+  {
+   "name": "analysis produced no finding about pulse, stress or truthfulness",
+   "ok": true
+  },
+  {
+   "name": "the same record is refused in another case",
+   "ok": true
+  },
+  {
+   "name": "a record carrying measurements is refused",
+   "ok": true
+  },
+  {
+   "name": "a practice session is refused in a real case",
+   "ok": true
+  },
+  {
+   "name": "none of the refused files was stored",
+   "ok": true
+  },
+  {
+   "name": "the NEXUS evidence page shows the prompts, the note and the consent",
+   "ok": true
+  },
+  {
+   "name": "the case reference downloads from the NEXUS evidence page",
+   "ok": true
+  }
+ ],
+ "failed": 0
+}

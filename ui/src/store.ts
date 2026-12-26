@@ -19,7 +19,7 @@ export interface Snapshot {
   paused?: { reason: string; resume_state: string } | null;
   session: null | {
     id: string; pseudonym: string; mode: string; scenario: string; template: any; created_utc: string; consent: any;
-    history_id: string | null; static: boolean; steps: { id: string; name: string; type: string; duration_s: number }[];
+    history_id: string | null; static: boolean; case_reference?: { case_id: string; case_number: string } | null; steps: { id: string; name: string; type: string; duration_s: number }[];
   };
   elapsed_s?: number | null; step?: StepState | null; channels?: Record<ChannelId, ChannelState>;
   latest?: Record<string, Latest>; comparison_reference?: string; baseline_review?: any; notices?: any[];

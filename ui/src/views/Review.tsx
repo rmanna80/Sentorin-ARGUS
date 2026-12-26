@@ -2,6 +2,7 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import { discard } from "../actions";
 import { act, download, loadDocument } from "../api";
 import { Trace } from "../components";
+import { NexusSend } from "./NexusSend";
 import { clock, fixed, pct, signed } from "../format";
 import { COLORS, MOVEMENT, PRIMARY, SECONDARY, reasonText, setState, toast, useApp } from "../store";
 
@@ -141,6 +142,7 @@ export function Review() {
             <button className="sm" id="export-csv-v01" onClick={() => download("csv-v01")} title="Same columns as ARGUS v0.1">v0.1 CSV</button>
             <button className="sm" id="export-html" onClick={() => download("html")} title="Printable page">Printable HTML</button>
           </div>
+          <NexusSend doc={doc} />
           <div className="controls">
             {own && snap.state === "review" && <button className="primary sm" id="save-history" disabled={!canSave} onClick={save}
               title={canSave ? "" : !service?.storage?.available ? "Encrypted history is not available on this computer" : "The participant did not consent to saving"}>Save to history</button>}

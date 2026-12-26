@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from "react";
 import { discard, importReport, startDemo, startLive } from "../actions";
 import { api } from "../api";
 import { duration } from "../format";
-import { setState, useApp } from "../store";
+import { setState, useApp, toast } from "../store";
 
 export function Home() {
   const snap = useApp((s) => s.snapshot);
@@ -12,6 +12,15 @@ export function Home() {
   const [liveT, setLiveT] = useState("standard");
   const [scenario, setScenario] = useState("clean");
   const [pseudonym, setPseudonym] = useState("");
+  const [caseRef, setCaseRef] = useState<any>(null);
+  const loadCaseRef = async (file: File | undefined) => {
+    if (!file) return;
+    try {
+      const obj = JSON.parse(await file.text());
+      if (obj?.schema !== "nexus.case-reference" || !obj.case_id || !obj.case_number) throw new Error();
+      setCaseRef(obj);
+    } catch { setCaseRef(null); toast("That file is not a case reference from NEXUS.", "error"); }
+  };
   const file = useRef<HTMLInputElement>(null);
   useEffect(() => { api("/api/templates").then((r) => setTemplates(r.templates.filter((t: any) => !t.invalid))).catch(() => {}); }, []);
   useEffect(() => { if (service?.settings?.default_template) setLiveT(service.settings.default_template); }, [service?.settings?.default_template]);
@@ -61,7 +70,12 @@ export function Home() {
             <select value={liveT} onChange={(e) => setLiveT(e.target.value)} id="live-template">{templates.map(tOpt)}</select></label>
           <label><span className="lbl">Participant ID (a pseudonym, not a name)</span>
             <input type="text" value={pseudonym} maxLength={40} placeholder="Leave blank to generate one" onChange={(e) => setPseudonym(e.target.value)} id="pseudonym" /></label>
-          <div className="foot"><button className="primary big" id="start-live" disabled={blocked} onClick={() => startLive(liveT, pseudonym.trim())}>Set up live devices</button></div>
+          <label><span className="lbl">Case reference from NEXUS (optional)</span>
+            {caseRef
+              ? <span id="case-ref-loaded">Case <b>{String(caseRef.case_number)}</b> <button className="sm" id="case-ref-clear" onClick={() => setCaseRef(null)}>Remove</button></span>
+              : <input type="file" id="case-ref" accept=".json,application/json" onChange={(e) => { loadCaseRef(e.target.files?.[0]); e.target.value = ""; }} />}
+            <small>Only used to file an interview record with the right case, and only if the participant agrees. It holds a case number and ID, nothing else.</small></label>
+          <div className="foot"><button className="primary big" id="start-live" disabled={blocked} onClick={() => startLive(liveT, pseudonym.trim(), caseRef)}>Set up live devices</button></div>
         </section>
         <section className="panel card" aria-labelledby="h-more">
           <h3 id="h-more">Sessions and reports</h3>
@@ -82,7 +96,7 @@ export function Home() {
           <dt>Shows</dt><dd>What happened and when, the participant's explicit answers, and how each measurement changed against that person's own baseline, with its quality and the reason whenever it is missing.</dd>
           <dt>Never shows</dt><dd>A truth score, suspicion ranking, accusation or recommendation. A change in pulse, gaze or a pause cannot tell anyone whether a person is lying, guilty or concealing something.</dd>
           <dt>Not for</dt><dd>Covert monitoring, employee screening, legal or forensic decisions, or medical diagnosis.</dd>
-          <dt>Data</dt><dd>Memory only by default. No raw audio or video is recorded. Nothing leaves this computer.{" "}
+          <dt>Data</dt><dd>Memory only by default. No raw audio or video is recorded. Nothing leaves this computer on its own; an interview record (never measurements) goes to a NEXUS case only if the participant agrees and you send it.{" "}
             {service && (service.storage.available ? `Saving is optional and encrypted (${service.storage.protection}).` : "Saved history is off on this computer; sessions stay in memory.")}</dd>
         </dl>
       </section>

@@ -3,7 +3,8 @@
 Bound to 127.0.0.1 only. Every /api and /ws request must carry the launch token; the Host
 header and (for browsers) the exact Origin are validated to block cross-site and DNS-rebinding
 access. Request and message sizes are capped. No telemetry, remote inference or uploads:
-this process opens no outbound connection.
+this process opens no outbound connection on its own (the one exception is the operator's explicit
+send of an interview record to NEXUS: see nexus_link.py).
 """
 from __future__ import annotations
 import asyncio
@@ -18,7 +19,7 @@ import time
 from pathlib import Path
 from fastapi import FastAPI, Request, WebSocket, WebSocketDisconnect
 from fastapi.responses import FileResponse, JSONResponse, Response
-from . import __version__, protocol, reports, v01
+from . import __version__, nexus_link, protocol, reports, v01
 from .accounts import AccountError, AccountStore
 from .adapters import simulator
 from .adapters.ingest import FaceWorker
@@ -250,7 +251,8 @@ def create_app(*, port: int = 8765, token: str | None = None, data_dir: Path | N
         seed = d.get("seed") if isinstance(d.get("seed"), int) else None
         try:
             return engine.create_session(str(d.get("mode")), t, str(d.get("scenario") or "clean"),
-                                         str(d["pseudonym"]) if d.get("pseudonym") else None, seed)
+                                         str(d["pseudonym"]) if d.get("pseudonym") else None, seed,
+                                         d.get("case_reference") if isinstance(d.get("case_reference"), dict) else None)
         except ValueError as exc:
             return bad(str(exc))
 
@@ -261,7 +263,7 @@ def create_app(*, port: int = 8765, token: str | None = None, data_dir: Path | N
             engine.open_consent()
         elif action == "consent":
             engine.set_consent(d.get("agree") is True, [str(c) for c in d.get("channels", [])][:3],
-                               d.get("transcription") is True, d.get("persistence") is True)
+                               d.get("transcription") is True, d.get("persistence") is True, d.get("case_record") is True)
         elif action == "begin":
             engine.begin()
         elif action == "pause":
@@ -317,6 +319,12 @@ def create_app(*, port: int = 8765, token: str | None = None, data_dir: Path | N
     @app.get("/api/export/{kind}")
     async def export(kind: str):
         need("export")
+        if kind == "interview-record":
+            record, err = interview_record_or_error()
+            if err:
+                return err
+            return Response(nexus_link.to_json(record).encode("utf-8"), media_type="application/json", headers={
+                "Content-Disposition": f'attachment; filename="{reports.filename(engine.document(), "interview-record.json")}"'})
         doc = engine.document()
         make = {"json": lambda: (reports.to_json(doc, settings.values["export_include_samples"]), "application/json", "json"),
                 "csv": lambda: (reports.to_event_csv(doc), "text/csv", "csv"),
@@ -330,6 +338,43 @@ def create_app(*, port: int = 8765, token: str | None = None, data_dir: Path | N
             return bad("The session was withdrawn.", "withdrawn", 409)
         return Response(content if isinstance(content, bytes) else content.encode("utf-8"), media_type=mime,
                         headers={"Content-Disposition": f'attachment; filename="{reports.filename(doc, ext)}"'})
+
+    def interview_record_or_error():
+        if engine.state not in ("review", "saved"):
+            return None, bad("Finish the session first: an interview record describes a completed session.", "bad_state", 409)
+        try:
+            return nexus_link.interview_record(engine.document()), None
+        except nexus_link.NotConsented as exc:
+            return None, bad(str(exc), "no_consent", 409)
+
+    @app.get("/api/nexus/preview")
+    async def nexus_preview():
+        """Exactly what Send would transmit, so the operator can read it first."""
+        need("export")
+        record, err = interview_record_or_error()
+        return err or record
+
+    @app.post("/api/nexus/send")
+    async def nexus_send(request: Request):
+        """One record, to the address the operator typed, because the operator pressed Send. The NEXUS password is
+        used for one sign-in and is never logged, stored or echoed."""
+        need("export")
+        d = await body(request)
+        record, err = interview_record_or_error()
+        if err:
+            return err
+        if d.get("confirm") is not True:
+            return bad("Confirm that this record should be sent.", "not_confirmed")
+        doc = engine.document()
+        try:
+            out = await asyncio.to_thread(
+                nexus_link.send, record, base_url=str(d.get("address") or ""), email=str(d.get("email") or "")[:254],
+                password=str(d.get("password") or "")[:1024], mfa_code=str(d.get("mfa_code") or "")[:8],
+                case_id=str(d.get("case_id") or "")[:64], filename=reports.filename(doc, "interview-record.json"),
+                acquired_by=str(d.get("acquired_by") or "")[:120])
+        except nexus_link.SendError as exc:
+            return bad(str(exc), exc.code, 502 if exc.code == "nexus_unreachable" else 400)
+        return out
 
     @app.post("/api/import")
     async def import_report(request: Request):

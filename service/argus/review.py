@@ -406,6 +406,8 @@ def build_document(sess, events: list[Event], samples: list[Sample], baselines: 
         "session": {"id": sess.id, "pseudonym": sess.pseudonym, "source_mode": sess.mode,
                     "simulated": sess.mode == "demo", "scenario": sess.scenario if sess.mode == "demo" else None,
                     "created_utc": sess.created_utc, "state": state,
+                    "began_utc": getattr(sess, "began_utc", None), "ended_utc": getattr(sess, "ended_utc", None),
+                    "case_reference": getattr(sess, "case_reference", None),
                     "template": {**sess.template_summary, "seed": sess.seed},
                     "label": "SIMULATED — generated signals, real answers" if sess.mode == "demo" else "Live capture"},
         "consent": sess.consent,

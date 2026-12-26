@@ -19,10 +19,11 @@ function Consent() {
   const [sel, setSel] = useState<Record<string, boolean>>({ camera: true, audio: true, pulse: false });
   const [transcription, setTranscription] = useState(false);
   const [persistence, setPersistence] = useState(false);
+  const [caseRecord, setCaseRecord] = useState(false);
   const [agree, setAgree] = useState(false);
   const channels = Object.keys(sel).filter((k) => sel[k]);
   const grant = async () => {
-    const out = await act("/api/session/consent", { agree: true, channels, transcription, persistence });
+    const out = await act("/api/session/consent", { agree: true, channels, transcription, persistence, case_record: caseRecord });
     if (!out) return;
     if (channels.includes("camera")) await startCamera();
     if (channels.includes("audio")) await startMic();
@@ -53,11 +54,17 @@ function Consent() {
           <span><b>Allow this session to be saved to encrypted history afterwards</b><br />
             <small>{service?.storage?.available ? `Only derived measurements are saved, encrypted on this computer (${service.storage.protection}). Without this, the session exists only in memory.` : "Not available on this computer, so the session will exist only in memory."}</small></span>
         </label>
+        <label className="check">
+          <input type="checkbox" id="opt-case-record" checked={caseRecord} onChange={(e) => setCaseRecord(e.target.checked)} />
+          <span><b>Allow a record of this interview to be filed with a case{snap.session?.case_reference ? ` (case ${snap.session.case_reference.case_number})` : ""}</b><br />
+            <small>The record lists when the interview took place, what was asked, the answers chosen on screen, the interviewer's notes and this consent. It never contains pulse, face or voice measurements. Without this yes, no such record can be made or sent.</small></span>
+        </label>
       </div>
       <div className="panel stack">
         <h3>What happens to the data</h3>
         <dl className="kv">
-          <dt>Processing</dt><dd>On this computer only. No uploads, no remote analysis, no analytics.</dd>
+          <dt>Processing</dt><dd>On this computer only. No remote analysis, no analytics, and nothing is ever uploaded on its own.</dd>
+          <dt>Case file</dt><dd id="case-record-status">{caseRecord ? `With the yes above, the interviewer may file an interview record${snap.session?.case_reference ? ` with case ${snap.session.case_reference.case_number}` : ""}: the prompts, on-screen answers, notes and this consent. Measurements are never part of it.` : "Nothing from this session goes to a case file."}</dd>
           <dt>Kept</dt><dd>Derived measurements, in memory, until you save, discard or close. No raw audio or video recording.</dd>
           <dt>Withdrawal</dt><dd>The participant can withdraw at any moment with one button. Capture stops and the session is cleared immediately. Files already exported stay where they were saved and cannot be recalled.</dd>
           <dt>Limits</dt><dd>These measurements cannot show whether someone is being truthful. Not for screening, legal, forensic or medical use.</dd>

@@ -19,9 +19,9 @@ export async function startDemo(templateId: string, scenario: string) {
   if (made) await act("/api/session/begin");
 }
 
-export async function startLive(templateId: string, pseudonym: string) {
+export async function startLive(templateId: string, pseudonym: string, caseReference: unknown = null) {
   clearSeries();
-  const made = await act("/api/session", { mode: "live", template_id: templateId, pseudonym: pseudonym || undefined });
+  const made = await act("/api/session", { mode: "live", template_id: templateId, pseudonym: pseudonym || undefined, case_reference: caseReference || undefined });
   if (made) await act("/api/session/consent-open");
 }
 

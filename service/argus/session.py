@@ -16,7 +16,7 @@ import shutil
 from dataclasses import dataclass, field
 from datetime import datetime, timezone
 from pathlib import Path
-from . import protocol
+from . import nexus_link, protocol
 from .adapters import simulator
 from .adapters.base import Adapter
 from .adapters.ingest import AudioIngestAdapter, CameraIngestAdapter
@@ -70,6 +70,9 @@ class SessionData:
     created_utc: str
     scenario: str = "clean"
     consent: dict | None = None
+    case_reference: dict | None = None     # where an interview record belongs in NEXUS; routing only
+    began_utc: str | None = None           # wall clock at the first prompt and at the end: identification, never timing
+    ended_utc: str | None = None
     events: list = field(default_factory=list)
     samples: list = field(default_factory=list)
     notices: list = field(default_factory=list)
@@ -152,7 +155,7 @@ class Engine:
 
     # ------------------------------------------------------------------ lifecycle
     def create_session(self, mode: str, template: protocol.Template, scenario: str = "clean",
-                       pseudonym: str | None = None, seed: int | None = None) -> dict:
+                       pseudonym: str | None = None, seed: int | None = None, case_reference: dict | None = None) -> dict:
         if self.state == "review" and self.s and self.s.mode in ("demo", "live"):
             raise EngineError("session_open", "Save or discard the current session first.")
         self._need("idle", "review", "saved", "discarded", "withdrawn", "failed")
@@ -166,7 +169,7 @@ class Engine:
             id=secrets.token_hex(8), pseudonym=(pseudonym or f"P-{secrets.token_hex(3).upper()}")[:40], mode=mode,
             template_summary=template.summary(), template_json=template.to_json(), seed=seed,
             steps=protocol.resolve(template, seed), created_utc=datetime.now(timezone.utc).isoformat(timespec="seconds"),
-            scenario=scenario)
+            scenario=scenario, case_reference=nexus_link.clean_case_reference(case_reference) if case_reference else None)
         self.state = "idle"
         self._go("setup")
         if mode == "demo":
@@ -179,7 +182,8 @@ class Engine:
             raise EngineError("bad_mode", "The demo uses generated signals; there is nothing to consent to capture.")
         self._go("consent")
 
-    def set_consent(self, agree: bool, channels: list[str], transcription: bool = False, persistence: bool = False):
+    def set_consent(self, agree: bool, channels: list[str], transcription: bool = False, persistence: bool = False,
+                    case_record: bool = False):
         self._need("consent")
         channels = [c for c in CHANNELS if c in set(channels)]
         if not agree or not channels:
@@ -188,7 +192,8 @@ class Engine:
             return
         self.s.consent = {"agreed": True, "at_utc": datetime.now(timezone.utc).isoformat(timespec="seconds"),
                           "channels": channels, "transcription": bool(transcription), "persistence": bool(persistence),
-                          "processing": "local only", "raw_recording": False, "version": 2,
+                          "processing": "local only", "raw_recording": False, "version": 3,
+                          "case_record": bool(case_record),      # may an interview record (no measurements) be filed with a case?
                           "transcriber": transcriber_status() if transcription else None}
         for ch in channels:
             a = self.live_factory(ch)
@@ -251,6 +256,7 @@ class Engine:
             if not any(a.state == "ok" for a in self.adapters.values()):
                 raise EngineError("no_devices", "No selected device is delivering data yet. Check the devices and retry.")
         self.origin = now
+        s.began_utc = datetime.now(timezone.utc).isoformat(timespec="seconds")
         self.next_emit = now + HOP_S
         s.samples.clear()
         self.latest.clear()
@@ -387,6 +393,8 @@ class Engine:
         self._release_devices()
         self.event = None
         self.pending_review = None
+        if self.s.ended_utc is None:
+            self.s.ended_utc = datetime.now(timezone.utc).isoformat(timespec="seconds")
         if not self.s.events:
             self._teardown()
             self.state = "idle"
@@ -512,6 +520,8 @@ class Engine:
         self._release_devices()
         self.event = None
         self.pending_review = None
+        if self.s.ended_utc is None:
+            self.s.ended_utc = datetime.now(timezone.utc).isoformat(timespec="seconds")
         if not self.s.events:
             self._teardown()
             self.state = "idle"
@@ -697,6 +707,7 @@ class Engine:
                 "session": {"id": s.id, "pseudonym": s.pseudonym, "mode": s.mode, "scenario": s.scenario,
                             "template": s.template_summary, "created_utc": s.created_utc, "consent": s.consent,
                             "history_id": s.history_id, "static": s.static_doc is not None,
+                            "case_reference": s.case_reference,
                             "steps": [{"id": x["id"], "name": x["name"], "type": x["type"], "duration_s": x["duration_s"]} for x in s.steps]},
                 "elapsed_s": round(self.t(), 2) if self.origin and self.state in CAPTURE_STATES else None,
                 "operator_voice": bool(s.operator_voice and s.operator_voice[-1][1] is None),

@@ -125,13 +125,19 @@ waits for idle time on the main thread, so a busy live view halved the camera ra
 must ship with the UI; where workers or `OffscreenCanvas` are missing the page falls back to the old path. Frames
 are still never stored anywhere.
 
+**21. NEXUS gets an interview record, never a measurement.** The link to the case platform carries what was asked,
+answered and noted, built from a whitelist and checked again by NEXUS. *Why:* in a case file a pulse or gaze number
+would be read as evidence about a person, which the specification rules out and the science does not support.
+*Trade-off:* an investigator cannot see ARGUS's readings from NEXUS at all; they stay in ARGUS's own review.
+Sending is one explicit action by the operator and needs the participant's separate yes (`docs/NEXUS-LINK.md`).
+
 ## Security model
 
 Bound to 127.0.0.1. Every `/api` call and the WebSocket need the per-launch token (in memory only; passed to the page
 in the URL fragment and removed immediately, or to the desktop shell in an environment variable). The `Host` header
 must be the loopback address (blocks DNS rebinding) and a browser `Origin` must be on an exact allow-list. Bodies are
 capped at 4 MB, socket messages at 256 kB, frames at 200 kB, and only JSON is accepted. The page runs under a strict
-Content-Security-Policy with no inline or evaluated script. The service opens no outbound connection.
+Content-Security-Policy with no inline or evaluated script. The service opens no outbound connection on its own. The single exception is the operator's explicit "Send to NEXUS case" for one interview record (decision 21, `NEXUS-LINK.md`): to this computer or over https only, never repeated or queued.
 
 Not covered: another program running as the same Windows user can read this process's memory (and, when shared
 sign-in is off, the DPAPI-sealed key).

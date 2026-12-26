@@ -8,6 +8,7 @@ Tick each line on the machine that will ship the build. An unticked line is a kn
 - [ ] `npm test`, `npm run typecheck`, `npm run build` in `ui/` pass, and `ui/dist` is the fresh build
 - [ ] `ui/dist/level-worklet.js` is identical to `ui/public/level-worklet.js` (a stale copy silently loses the voice-pitch check)
 - [ ] `legacy/v0.1` checks still pass (`check_face.py`, `check.py`)
+- [ ] Link to NEXUS: `validation/nexus_link_e2e.py` against a NEXUS test stack passes; on the target network, send one record to the department's NEXUS over https, with an account that uses an authenticator code
 - [ ] Recorded-data checks rerun if any estimator or gate changed (`validation/`, see `docs/VALIDATION-RECORDED-DATA.md`); no recording is committed
 - [ ] `python -m argus.tools.perf_check` is within budget on the release hardware; `docs/PERFORMANCE.md` updated
 
