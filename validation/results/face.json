@@ -1,0 +1,749 @@
+{
+ "videos": [
+  {
+   "video": "seated_woman",
+   "file": "intel-videos/head-pose-face-detection-female.mp4",
+   "frames": 1615,
+   "seconds": 134.5,
+   "frame_rate": 12.0,
+   "ms_per_frame_median": 11.9,
+   "ms_per_frame_p95": 17.0,
+   "frames_by_gate": {
+    "ok": 0.814,
+    "pose_out_of_range": 0.146,
+    "no_face": 0.032,
+    "multiple_faces": 0.006,
+    "occluded": 0.002
+   },
+   "faces_seen": {
+    "0": 0.032,
+    "1": 0.962,
+    "2": 0.006
+   },
+   "half_second_estimates": 269,
+   "available_share": {
+    "eye_opening": 0.796,
+    "mouth_opening": 0.796,
+    "blink_rate": 0.498,
+    "head_yaw": 0.963,
+    "brow_height": 0.796,
+    "mouth_width": 0.796,
+    "lip_height": 0.796,
+    "jaw_drop": 0.796,
+    "gaze_h": 0.796,
+    "gaze_v": 0.796,
+    "head_motion": 0.796
+   },
+   "eye_opening_withheld_for": {
+    "pose_out_of_range": 45,
+    "no_face": 9,
+    "multiple_faces": 1
+   },
+   "blinks_detected": 31,
+   "blink_onsets_s": [
+    0.25,
+    1.83,
+    4.58,
+    8.33,
+    9.25,
+    14.83,
+    21.92,
+    26.58,
+    28.17,
+    30.33,
+    30.58,
+    32.33,
+    34.67,
+    37.75,
+    47.25,
+    49.33,
+    50.67,
+    52.33,
+    67.92,
+    73.08,
+    74.92,
+    77.0,
+    78.08,
+    97.08,
+    108.75,
+    110.08,
+    121.92,
+    122.75,
+    123.83,
+    131.0,
+    134.08
+   ],
+   "blink_durations_ms": [
+    167,
+    250,
+    83,
+    83,
+    83,
+    167,
+    83,
+    167,
+    83,
+    167,
+    250,
+    417,
+    417,
+    167,
+    250,
+    250,
+    167,
+    167,
+    167,
+    250,
+    250,
+    167,
+    167,
+    167,
+    167,
+    167,
+    167,
+    167,
+    167,
+    83,
+    83
+   ],
+   "blinks_against_labels": {
+    "labelled_seconds": 17.2,
+    "labelled_blinks": 4,
+    "found": 4,
+    "missed_frames": [],
+    "extra_detections": 3,
+    "extra_inside_long_closure": 0,
+    "extra_where_label_is_unclear": 3,
+    "note": "labels made by eye from enlarged eye crops; small sample"
+   },
+   "blinks_against_labels_before": {
+    "labelled_seconds": 17.2,
+    "labelled_blinks": 4,
+    "found": 4,
+    "missed_frames": [],
+    "extra_detections": 2,
+    "extra_inside_long_closure": 0,
+    "extra_where_label_is_unclear": 2,
+    "note": "labels made by eye from enlarged eye crops; small sample"
+   },
+   "steadiness_and_pose": {
+    "eye_opening": {
+     "median": 0.3745,
+     "sd": 0.079,
+     "share_of_variance_explained_by_head_angle": 0.084,
+     "change_per_10deg_yaw_away_from_camera": 0.0217,
+     "change_per_10deg_pitch": 0.0303
+    },
+    "mouth_opening": {
+     "median": 0.0045,
+     "sd": 0.0581,
+     "share_of_variance_explained_by_head_angle": 0.023,
+     "change_per_10deg_yaw_away_from_camera": -0.0029,
+     "change_per_10deg_pitch": 0.0115
+    },
+    "brow_height": {
+     "median": 0.3377,
+     "sd": 0.0098,
+     "share_of_variance_explained_by_head_angle": 0.314,
+     "change_per_10deg_yaw_away_from_camera": -0.0063,
+     "change_per_10deg_pitch": 0.0055
+    },
+    "mouth_width": {
+     "median": 0.5418,
+     "sd": 0.0567,
+     "share_of_variance_explained_by_head_angle": 0.164,
+     "change_per_10deg_yaw_away_from_camera": 0.0027,
+     "change_per_10deg_pitch": 0.0315
+    },
+    "lip_height": {
+     "median": 0.237,
+     "sd": 0.0172,
+     "share_of_variance_explained_by_head_angle": 0.111,
+     "change_per_10deg_yaw_away_from_camera": 0.0054,
+     "change_per_10deg_pitch": 0.0059
+    },
+    "jaw_drop": {
+     "median": 0.8595,
+     "sd": 0.043,
+     "share_of_variance_explained_by_head_angle": 0.583,
+     "change_per_10deg_yaw_away_from_camera": 0.0199,
+     "change_per_10deg_pitch": 0.045
+    },
+    "gaze_h": {
+     "median": 0.0257,
+     "sd": 0.0341,
+     "share_of_variance_explained_by_head_angle": 0.341,
+     "change_per_10deg_yaw_away_from_camera": 0.0085,
+     "change_per_10deg_pitch": 0.0028
+    },
+    "gaze_v": {
+     "median": -0.0493,
+     "sd": 0.0196,
+     "share_of_variance_explained_by_head_angle": 0.07,
+     "change_per_10deg_yaw_away_from_camera": -0.0096,
+     "change_per_10deg_pitch": -0.0024
+    }
+   },
+   "head_angle_range_usable_frames": {
+    "yaw": [
+     -28.8,
+     29.8
+    ],
+    "pitch": [
+     -25.0,
+     25.0
+    ]
+   }
+  },
+  {
+   "video": "seated_man",
+   "file": "intel-videos/head-pose-face-detection-male.mp4",
+   "frames": 1604,
+   "seconds": 133.6,
+   "frame_rate": 12.0,
+   "ms_per_frame_median": 11.6,
+   "ms_per_frame_p95": 16.1,
+   "frames_by_gate": {
+    "ok": 0.851,
+    "pose_out_of_range": 0.143,
+    "occluded": 0.006
+   },
+   "faces_seen": {
+    "1": 1.0
+   },
+   "half_second_estimates": 267,
+   "available_share": {
+    "eye_opening": 0.843,
+    "mouth_opening": 0.843,
+    "blink_rate": 0.655,
+    "head_yaw": 1.0,
+    "brow_height": 0.843,
+    "mouth_width": 0.843,
+    "lip_height": 0.843,
+    "jaw_drop": 0.843,
+    "gaze_h": 0.843,
+    "gaze_v": 0.843,
+    "head_motion": 0.843
+   },
+   "eye_opening_withheld_for": {
+    "pose_out_of_range": 42
+   },
+   "blinks_detected": 25,
+   "blink_onsets_s": [
+    2.17,
+    3.75,
+    14.83,
+    16.25,
+    18.33,
+    26.0,
+    26.58,
+    28.92,
+    37.92,
+    42.5,
+    47.58,
+    51.0,
+    53.0,
+    66.58,
+    67.25,
+    69.58,
+    80.0,
+    81.58,
+    82.67,
+    85.67,
+    90.92,
+    104.75,
+    108.83,
+    110.67,
+    133.0
+   ],
+   "blink_durations_ms": [
+    167,
+    83,
+    250,
+    167,
+    167,
+    167,
+    250,
+    167,
+    167,
+    167,
+    167,
+    167,
+    167,
+    167,
+    250,
+    167,
+    250,
+    167,
+    167,
+    167,
+    250,
+    250,
+    167,
+    167,
+    167
+   ],
+   "blinks_against_labels": {
+    "labelled_seconds": 40.0,
+    "labelled_blinks": 9,
+    "found": 9,
+    "missed_frames": [],
+    "extra_detections": 0,
+    "extra_inside_long_closure": 0,
+    "extra_where_label_is_unclear": 0,
+    "note": "labels made by eye from enlarged eye crops; small sample"
+   },
+   "blinks_against_labels_before": {
+    "labelled_seconds": 40.0,
+    "labelled_blinks": 9,
+    "found": 6,
+    "missed_frames": [
+     178,
+     220,
+     311
+    ],
+    "extra_detections": 2,
+    "extra_inside_long_closure": 2,
+    "extra_where_label_is_unclear": 0,
+    "note": "labels made by eye from enlarged eye crops; small sample"
+   },
+   "steadiness_and_pose": {
+    "eye_opening": {
+     "median": 0.3667,
+     "sd": 0.065,
+     "share_of_variance_explained_by_head_angle": 0.33,
+     "change_per_10deg_yaw_away_from_camera": 0.0127,
+     "change_per_10deg_pitch": 0.0697
+    },
+    "mouth_opening": {
+     "median": 0.0079,
+     "sd": 0.0642,
+     "share_of_variance_explained_by_head_angle": 0.115,
+     "change_per_10deg_yaw_away_from_camera": -0.0288,
+     "change_per_10deg_pitch": 0.0392
+    },
+    "brow_height": {
+     "median": 0.3168,
+     "sd": 0.0115,
+     "share_of_variance_explained_by_head_angle": 0.021,
+     "change_per_10deg_yaw_away_from_camera": -0.003,
+     "change_per_10deg_pitch": -0.0019
+    },
+    "mouth_width": {
+     "median": 0.4991,
+     "sd": 0.0608,
+     "share_of_variance_explained_by_head_angle": 0.067,
+     "change_per_10deg_yaw_away_from_camera": -0.0187,
+     "change_per_10deg_pitch": 0.027
+    },
+    "lip_height": {
+     "median": 0.2379,
+     "sd": 0.0191,
+     "share_of_variance_explained_by_head_angle": 0.032,
+     "change_per_10deg_yaw_away_from_camera": 0.0068,
+     "change_per_10deg_pitch": -0.0052
+    },
+    "jaw_drop": {
+     "median": 0.823,
+     "sd": 0.0247,
+     "share_of_variance_explained_by_head_angle": 0.569,
+     "change_per_10deg_yaw_away_from_camera": 0.0031,
+     "change_per_10deg_pitch": 0.0353
+    },
+    "gaze_h": {
+     "median": 0.0036,
+     "sd": 0.018,
+     "share_of_variance_explained_by_head_angle": 0.265,
+     "change_per_10deg_yaw_away_from_camera": -0.0075,
+     "change_per_10deg_pitch": 0.0006
+    },
+    "gaze_v": {
+     "median": -0.0675,
+     "sd": 0.0199,
+     "share_of_variance_explained_by_head_angle": 0.252,
+     "change_per_10deg_yaw_away_from_camera": 0.0037,
+     "change_per_10deg_pitch": -0.0189
+    }
+   },
+   "head_angle_range_usable_frames": {
+    "yaw": [
+     -28.0,
+     27.5
+    ],
+    "pitch": [
+     -22.6,
+     12.7
+    ]
+   }
+  },
+  {
+   "video": "two_people",
+   "file": "intel-videos/head-pose-face-detection-female-and-male.mp4",
+   "frames": 1719,
+   "seconds": 143.2,
+   "frame_rate": 12.0,
+   "ms_per_frame_median": 11.3,
+   "ms_per_frame_p95": 19.2,
+   "frames_by_gate": {
+    "multiple_faces": 0.984,
+    "ok": 0.008,
+    "no_face": 0.007,
+    "pose_out_of_range": 0.001
+   },
+   "faces_seen": {
+    "0": 0.007,
+    "1": 0.009,
+    "2": 0.984
+   },
+   "half_second_estimates": 286,
+   "available_share": {
+    "eye_opening": 0.007,
+    "mouth_opening": 0.007,
+    "blink_rate": 0.0,
+    "head_yaw": 0.007,
+    "brow_height": 0.007,
+    "mouth_width": 0.007,
+    "lip_height": 0.007,
+    "jaw_drop": 0.007,
+    "gaze_h": 0.007,
+    "gaze_v": 0.007,
+    "head_motion": 0.007
+   },
+   "eye_opening_withheld_for": {
+    "multiple_faces": 284
+   },
+   "blinks_detected": 0,
+   "blink_onsets_s": [],
+   "blink_durations_ms": []
+  },
+  {
+   "video": "walk_past_and_pause",
+   "file": "intel-videos/face-demographics-walking-and-pause.mp4",
+   "frames": 1091,
+   "seconds": 90.8,
+   "frame_rate": 12.0,
+   "ms_per_frame_median": 8.8,
+   "ms_per_frame_p95": 15.8,
+   "frames_by_gate": {
+    "no_face": 0.569,
+    "multiple_faces": 0.257,
+    "occluded": 0.159,
+    "ok": 0.015
+   },
+   "faces_seen": {
+    "0": 0.569,
+    "1": 0.174,
+    "2": 0.17,
+    "3": 0.086
+   },
+   "half_second_estimates": 181,
+   "available_share": {
+    "eye_opening": 0.0,
+    "mouth_opening": 0.0,
+    "blink_rate": 0.0,
+    "head_yaw": 0.0,
+    "brow_height": 0.0,
+    "mouth_width": 0.0,
+    "lip_height": 0.0,
+    "jaw_drop": 0.0,
+    "gaze_h": 0.0,
+    "gaze_v": 0.0,
+    "head_motion": 0.0
+   },
+   "eye_opening_withheld_for": {
+    "no_face": 103,
+    "multiple_faces": 47,
+    "occluded": 31
+   },
+   "blinks_detected": 0,
+   "blink_onsets_s": [],
+   "blink_durations_ms": []
+  },
+  {
+   "video": "classroom",
+   "file": "intel-videos/classroom.mp4",
+   "frames": 492,
+   "seconds": 32.7,
+   "frame_rate": 15.0,
+   "ms_per_frame_median": 4.6,
+   "ms_per_frame_p95": 12.2,
+   "frames_by_gate": {
+    "no_face": 0.896,
+    "multiple_faces": 0.104
+   },
+   "faces_seen": {
+    "0": 0.896,
+    "2": 0.104
+   },
+   "half_second_estimates": 65,
+   "available_share": {
+    "eye_opening": 0.0,
+    "mouth_opening": 0.0,
+    "blink_rate": 0.0,
+    "head_yaw": 0.0,
+    "brow_height": 0.0,
+    "mouth_width": 0.0,
+    "lip_height": 0.0,
+    "jaw_drop": 0.0,
+    "gaze_h": 0.0,
+    "gaze_v": 0.0,
+    "head_motion": 0.0
+   },
+   "eye_opening_withheld_for": {
+    "no_face": 61,
+    "multiple_faces": 4
+   },
+   "blinks_detected": 0,
+   "blink_onsets_s": [],
+   "blink_durations_ms": []
+  },
+  {
+   "video": "occlusion_book",
+   "file": "opencv-tracking/faceocc2/data/faceocc2.webm",
+   "frames": 487,
+   "seconds": 32.4,
+   "frame_rate": 15.0,
+   "ms_per_frame_median": 13.5,
+   "ms_per_frame_p95": 18.8,
+   "frames_by_gate": {
+    "ok": 0.616,
+    "pose_out_of_range": 0.152,
+    "occluded": 0.15,
+    "no_face": 0.076,
+    "multiple_faces": 0.006
+   },
+   "faces_seen": {
+    "0": 0.076,
+    "1": 0.918,
+    "2": 0.006
+   },
+   "half_second_estimates": 64,
+   "available_share": {
+    "eye_opening": 0.578,
+    "mouth_opening": 0.578,
+    "blink_rate": 0.281,
+    "head_yaw": 0.75,
+    "brow_height": 0.578,
+    "mouth_width": 0.578,
+    "lip_height": 0.578,
+    "jaw_drop": 0.578,
+    "gaze_h": 0.578,
+    "gaze_v": 0.578,
+    "head_motion": 0.578
+   },
+   "eye_opening_withheld_for": {
+    "pose_out_of_range": 11,
+    "occluded": 11,
+    "no_face": 5
+   },
+   "blinks_detected": 4,
+   "blink_onsets_s": [
+    3.6,
+    4.08,
+    20.48,
+    21.16
+   ],
+   "blink_durations_ms": [
+    200,
+    80,
+    280,
+    200
+   ],
+   "steadiness_and_pose": {
+    "eye_opening": {
+     "median": 0.3713,
+     "sd": 0.0588,
+     "share_of_variance_explained_by_head_angle": 0.154,
+     "change_per_10deg_yaw_away_from_camera": -0.0732,
+     "change_per_10deg_pitch": -0.0269
+    },
+    "mouth_opening": {
+     "median": 0.0035,
+     "sd": 0.0044,
+     "share_of_variance_explained_by_head_angle": 0.01,
+     "change_per_10deg_yaw_away_from_camera": 0.0007,
+     "change_per_10deg_pitch": -0.0009
+    },
+    "brow_height": {
+     "median": 0.3678,
+     "sd": 0.0144,
+     "share_of_variance_explained_by_head_angle": 0.202,
+     "change_per_10deg_yaw_away_from_camera": -0.0257,
+     "change_per_10deg_pitch": -0.0054
+    },
+    "mouth_width": {
+     "median": 0.5481,
+     "sd": 0.0344,
+     "share_of_variance_explained_by_head_angle": 0.238,
+     "change_per_10deg_yaw_away_from_camera": -0.0033,
+     "change_per_10deg_pitch": 0.0349
+    },
+    "lip_height": {
+     "median": 0.1689,
+     "sd": 0.0104,
+     "share_of_variance_explained_by_head_angle": 0.065,
+     "change_per_10deg_yaw_away_from_camera": 0.0059,
+     "change_per_10deg_pitch": -0.0042
+    },
+    "jaw_drop": {
+     "median": 0.7754,
+     "sd": 0.0259,
+     "share_of_variance_explained_by_head_angle": 0.054,
+     "change_per_10deg_yaw_away_from_camera": -0.0019,
+     "change_per_10deg_pitch": 0.0115
+    },
+    "gaze_h": {
+     "median": 0.0156,
+     "sd": 0.0506,
+     "share_of_variance_explained_by_head_angle": 0.185,
+     "change_per_10deg_yaw_away_from_camera": 0.0236,
+     "change_per_10deg_pitch": 0.002
+    },
+    "gaze_v": {
+     "median": -0.0545,
+     "sd": 0.0204,
+     "share_of_variance_explained_by_head_angle": 0.068,
+     "change_per_10deg_yaw_away_from_camera": -0.0218,
+     "change_per_10deg_pitch": -0.0036
+    }
+   },
+   "head_angle_range_usable_frames": {
+    "yaw": [
+     -9.5,
+     23.4
+    ],
+    "pitch": [
+     -25.0,
+     -2.7
+    ]
+   }
+  },
+  {
+   "video": "dark_to_light",
+   "file": "opencv-tracking/david/data/david.webm",
+   "frames": 462,
+   "seconds": 30.8,
+   "frame_rate": 15.0,
+   "ms_per_frame_median": 13.6,
+   "ms_per_frame_p95": 18.4,
+   "frames_by_gate": {
+    "ok": 0.567,
+    "low_light": 0.377,
+    "no_face": 0.032,
+    "occluded": 0.024
+   },
+   "faces_seen": {
+    "0": 0.032,
+    "1": 0.968
+   },
+   "half_second_estimates": 61,
+   "available_share": {
+    "eye_opening": 0.557,
+    "mouth_opening": 0.557,
+    "blink_rate": 0.311,
+    "head_yaw": 0.557,
+    "brow_height": 0.557,
+    "mouth_width": 0.557,
+    "lip_height": 0.557,
+    "jaw_drop": 0.557,
+    "gaze_h": 0.557,
+    "gaze_v": 0.557,
+    "head_motion": 0.557
+   },
+   "eye_opening_withheld_for": {
+    "low_light": 24,
+    "no_face": 2,
+    "occluded": 1
+   },
+   "blinks_detected": 8,
+   "blink_onsets_s": [
+    13.08,
+    13.68,
+    15.96,
+    21.48,
+    23.4,
+    25.8,
+    27.28,
+    28.0
+   ],
+   "blink_durations_ms": [
+    120,
+    120,
+    120,
+    200,
+    200,
+    160,
+    80,
+    160
+   ],
+   "steadiness_and_pose": {
+    "eye_opening": {
+     "median": 0.3071,
+     "sd": 0.0523,
+     "share_of_variance_explained_by_head_angle": 0.184,
+     "change_per_10deg_yaw_away_from_camera": 0.0065,
+     "change_per_10deg_pitch": -0.0412
+    },
+    "mouth_opening": {
+     "median": 0.0042,
+     "sd": 0.0559,
+     "share_of_variance_explained_by_head_angle": 0.024,
+     "change_per_10deg_yaw_away_from_camera": -0.0118,
+     "change_per_10deg_pitch": -0.0114
+    },
+    "brow_height": {
+     "median": 0.3195,
+     "sd": 0.0148,
+     "share_of_variance_explained_by_head_angle": 0.176,
+     "change_per_10deg_yaw_away_from_camera": -0.0082,
+     "change_per_10deg_pitch": -0.007
+    },
+    "mouth_width": {
+     "median": 0.5742,
+     "sd": 0.0598,
+     "share_of_variance_explained_by_head_angle": 0.145,
+     "change_per_10deg_yaw_away_from_camera": -0.0174,
+     "change_per_10deg_pitch": 0.0412
+    },
+    "lip_height": {
+     "median": 0.2014,
+     "sd": 0.0177,
+     "share_of_variance_explained_by_head_angle": 0.063,
+     "change_per_10deg_yaw_away_from_camera": -0.0089,
+     "change_per_10deg_pitch": 0.0003
+    },
+    "jaw_drop": {
+     "median": 0.7539,
+     "sd": 0.0466,
+     "share_of_variance_explained_by_head_angle": 0.107,
+     "change_per_10deg_yaw_away_from_camera": -0.025,
+     "change_per_10deg_pitch": 0.0092
+    },
+    "gaze_h": {
+     "median": -0.0071,
+     "sd": 0.0513,
+     "share_of_variance_explained_by_head_angle": 0.494,
+     "change_per_10deg_yaw_away_from_camera": 0.0142,
+     "change_per_10deg_pitch": -0.0121
+    },
+    "gaze_v": {
+     "median": -0.0543,
+     "sd": 0.0234,
+     "share_of_variance_explained_by_head_angle": 0.127,
+     "change_per_10deg_yaw_away_from_camera": -0.0047,
+     "change_per_10deg_pitch": 0.0005
+    }
+   },
+   "head_angle_range_usable_frames": {
+    "yaw": [
+     -21.7,
+     19.6
+    ],
+    "pitch": [
+     -21.5,
+     5.3
+    ]
+   }
+  }
+ ]
+}

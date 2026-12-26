@@ -1,0 +1,311 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Argus • Session console</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f3f5f6;color:#142b37;font:15px/1.48 "Segoe UI",system-ui,sans-serif}header{background:#102736;color:white}nav,.row,.between,.brand,.buttons,footer,.num{display:flex;align-items:center;gap:12px}.between,nav,footer{justify-content:space-between}main,nav{width:min(1180px,93%);margin:auto}nav{height:72px}.brand{font-weight:750;letter-spacing:3px;font-size:20px}.brand svg{width:35px}nav small{color:#acc3d0;font-size:13px}button,select,input{font:inherit;cursor:pointer}button,select{border:1px solid #d2dbe0;background:white;color:#213948;border-radius:9px;padding:10px 16px;font-weight:600;font-size:14px}button:hover{filter:brightness(.95)}button:disabled{opacity:.55;cursor:default}button.primary{background:#08685d;color:white;border-color:#08685d}.danger{color:#9d3431}.hero{padding:30px 0 23px}h1,h2,h3,p{margin:0}h1{font-size:32px;letter-spacing:-1px;font-weight:650}h2{font-size:19px;letter-spacing:-.45px}p,.muted,small{color:#536875;font-size:14px}.hero p{margin-top:4px}section,.card{border:1px solid #dce3e7;background:white;border-radius:16px;padding:23px;min-width:0}.grid{display:grid;grid-template-columns: minmax(300px, .86fr) minmax(0,1.48fr);gap:18px;margin-bottom:18px}.panel{display:flex;flex-direction:column;gap:17px}.eyebrow,th{font-size:11px;letter-spacing:1.35px;text-transform:uppercase;font-weight:700;color:#647784}.tag{font-size:12px;font-weight:650;background:#e6f6ee;color:#14614b;padding:5px 10px;border-radius:6px}.tag.demo{color:#8f5617;background:#fdf0d7}.bar{height:5px;border-radius:10px;background:#e6ecef;overflow:hidden}.bar div{height:100%;background:#13a18b;width:0;transition:width .2s}#task{font-size:26px;letter-spacing:-.65px;line-height:1.23}#guide{margin-top:10px;line-height:1.6}#choices{display:flex;gap:7px;flex-wrap:wrap;margin-top:12px}#choices:empty{display:none}#choices button{flex:auto}#time{font:600 17px monospace;letter-spacing:.5px}.scope{background:#102736;color:#f2f9fb;border:none}.scope small,.scope .eyebrow{color:#a3bbc6}.scope .eyebrow{letter-spacing:.9px}.graph{display:grid;grid-template-columns:135px 1fr;gap:15px;align-items:center;border-top:1px solid #2b4351;padding:14px 0;min-height:98px}.graph canvas{width:100%;height:76px;display:block}.scope h2{margin-bottom:3px}.num{font:500 26px ui-monospace,monospace;gap:7px}.num small{font-size:12px;color:inherit}.graph label{font-size:13px;color:#cbe0ea}.graph small{font-size:11px}.scope .between:first-of-type{margin-bottom:15px}.indicator{width:8px;height:8px;background:#59d9bb;border-radius:50%;display:inline-block;margin-right:5px}.item{padding:9px 0;border-top:1px solid #e9eef1;font-size:13px}.item span{text-align:right;font-size:12px;color:#536875}.wide{width:100%;padding:13px}.bottom{margin-top:auto}footer{padding:20px 0 32px;flex-wrap:wrap}footer small,footer button{font-size:12px}.links{background:none;border:none;padding:4px 0;text-decoration:underline}table{border-collapse:collapse;width:100%;white-space:nowrap;text-align:right;font-size:13px}th,td{padding:12px 12px 12px 0;border-bottom:1px solid #e6ecee}td:first-child,th:first-child{text-align:left}th{letter-spacing:.65px}#log{overflow:auto}#empty{padding:18px 0 0}dialog{color:inherit;width:min(480px,94%);border:0;padding:26px;border-radius:16px}dialog::backdrop{background:#061a2ab0}dialog p,dialog label{margin:15px 0;display:block}input{accent-color:#096a60}#viewer{position:relative;background:#112835;border-radius:10px;overflow:hidden}video{width:100%;max-height:150px;object-fit:contain;display:block;transform:scaleX(-1)}#notice{font-size:13px;color:#8b491e;background:#fff4e0;padding:10px;border-radius:8px}#notice:empty,[hidden]{display:none!important}.buttons{flex-wrap:wrap;gap:7px}.buttons button{padding:8px 12px}.switch{display:flex;background:#e1e8eb;border-radius:11px;padding:4px;gap:3px}.switch button{border:0;background:none;color:#48616e;padding:8px 15px}.switch [aria-pressed=true]{background:white;box-shadow:0 1px 4px #1c35431f;color:#163744}.list{margin-top:10px}
+@media(max-width:840px){.grid{grid-template-columns:1fr}.hero,section>.between{align-items:flex-start;flex-wrap:wrap}.hero{gap:14px;padding:22px 0}h1{font-size:26px}.graph{grid-template-columns:100px 1fr}.num{font-size:22px}section{padding:17px}nav{height:60px}nav small{font-size:11px}#task{font-size:23px}.scope .between{gap:5px}}
+</style></head>
+<body><header><nav><div class="brand"><svg viewBox="0 0 40 40" fill="none" stroke="#63e2c6" stroke-linecap="round" stroke-linejoin="round" stroke-width="3.2"><path d="M3 21h7l5-13 7 24 5-16 3 5h7"/><path d="M8 10A16 16 0 0 1 34 13M6 28a16 16 0 0 0 26 2" opacity=".52"/></svg>ARGUS</div><small><i class="indicator"></i> Local processing &nbsp; / &nbsp; v0.1</small></nav></header>
+<main><div class="between hero"><div><h1>Session console</h1><p id="subtitle"></p></div><div class="switch"><button id="demo" aria-pressed="true">Demo</button><button id="live" aria-pressed="false">Live devices</button></div></div>
+<div class="grid"><section class="panel">
+<div class="between"><span class="eyebrow" id="phase">Session guide</span><span id="time">00:00</span></div><div class="bar"><div id="progress"></div></div>
+<div aria-live="polite"><h2 id="task"></h2><p id="guide"></p><div id="choices"></div></div>
+<div id="viewer" hidden><video id="video" muted playsinline autoplay></video></div>
+<div id="notice" role="status"></div>
+<div class="bottom"><div class="item between">Face geometry<span id="face"></span></div><div class="item between">Microphone<span id="mic"></span></div><div class="item between">Pulse + motion<span id="pulse"></span></div></div>
+<div><div class="buttons" id="controls" hidden><button id="skip">Skip prompt</button><button id="finish">End &amp; review</button><button class="danger" id="erase">Withdraw &amp; clear</button></div>
+<button class="primary wide" id="start">Run demo</button></div>
+</section>
+<section class="scope"><div class="between"><h2>Signal monitor</h2><span class="tag demo" id="source">Simulated preview</span></div><div id="plots"></div><div class="between"><small id="axis">Past 20 seconds</small><small>Relative time &nbsp; →</small></div></section></div>
+<section><div class="between"><h2 id="history">Session timeline</h2><div class="buttons"><button id="csv" disabled>Save CSV</button><button id="json" disabled>Save JSON</button></div></div>
+<div id="log"><table class="list"><thead><tr><th>Event</th><th>Time</th><th>Pulse Δ</th><th>Eye Δ</th><th>Mouth Δ</th><th>Audio Δ</th><th>Answer</th></tr></thead><tbody id="rows"></tbody></table></div><p id="empty">Completed prompts and changes from calibration appear here.</p><p id="note" style="margin-top:12px;font-size:12px"></p></section>
+<footer><small>Measurements describe this session only. They cannot establish intent or truthfulness.</small><button class="links" id="help">How readings work</button></footer></main>
+<dialog id="consent"><h2>Set up live devices</h2><p>Choose your inputs. Camera frames go only to the local face processor. Microphone levels and USB readings stay in this tab. No raw recordings are saved.</p>
+<label><input type="checkbox" id="useCam"> Camera for face landmarks</label><label><input type="checkbox" id="useMic" checked> Microphone for sound level</label><label><input type="checkbox" id="usePort"> USB serial for pulse and motion</label>
+<p id="avail"></p><p>Withdraw to stop capture and erase this session. Previously saved files remain on your computer. Use only for voluntary practice.</p>
+<label><input type="checkbox" id="agree"> I am the participant and consent to this capture and processing.</label><div class="between"><button id="cancel">Cancel</button><button class="primary" disabled id="grant">Start calibration</button></div></dialog>
+<dialog id="info"><h2>About the readings</h2><p>Eye and mouth values are vertical openings divided by horizontal widths. A missing or second face suppresses both. Audio shows short-window sound level in dBFS. Background noise counts too.</p><p>Pulse uses a rolling eight-second infrared window. Missing data, poor periodicity or large accelerometer changes suppress it. The USB input expects 100 lines per second at 115200 baud, each formatted as milliseconds,IR,ax,ay,az with acceleration in g.</p><p>Each delta is an event mean minus the quiet baseline mean. We require at least half of the scheduled samples for each channel. Speaking itself changes readings. These measurements are experimental and do not diagnose anything.</p><p>The demo uses generated signals. Live mode uses only connected devices. Saving a report is optional. Clear the session before changing modes.</p><button class="wide primary" id="dismiss">Close</button></dialog>
+<script>
+"use strict";
+const $=id=>document.getElementById(id), localFace=location.origin==='http://127.0.0.1:8765';
+const defs=[
+ ['hr','Pulse rate','bpm','#64e3c3',45,125,0],
+ ['eye','Eye opening','ratio','#94bafa',0,.5,3],
+ ['mouth','Mouth opening','ratio','#f5bf7f',0,.8,3],
+ ['audio','Sound level','dBFS','#cbabf9',-90,0,1]
+];
+const keys=defs.map(d=>d[0]), mean=a=>a.reduce((s,x)=>s+x,0)/a.length;
+const clock=s=>[Math.floor(s/60),Math.floor(s%60)].map(x=>String(x).padStart(2,'0')).join(':');
+const charts={};
+for(const [key,title,unit,color] of defs){
+ const row=document.createElement('div');row.className='graph';
+ row.innerHTML='<div><label>'+title+'</label><div class="num" style="color:'+color+'"><span id="n'+key+'">—</span><small>'+unit+'</small></div><small id="s'+key+'"></small></div><canvas aria-label="'+title+'"></canvas>';
+ $('plots').append(row);charts[key]=row.querySelector('canvas');
+}
+function simulated(t,load=0){
+ const wave=Math.sin(t*1.4),speaking=load===1||load===3;
+ return {t,hr:70+4*wave+2*Math.sin(t*3)+load*3,eye:.29+.025*wave-.24*Math.pow(Math.max(0,Math.cos(t*1.85)),65),
+ mouth:.047+.01*wave+(speaking?.38*Math.abs(Math.sin(t*5)):.012*Math.sin(t*3)),
+ audio:-70+5*Math.sin(t*10)+(speaking?37*Math.abs(Math.cos(5*t)):7*Math.abs(Math.sin(t*7)))};
+}
+const preview=Array.from({length:201},(_,i)=>simulated(i/10,[0,1,2,3,1][Math.floor(i/45)]));
+let demo=true,state='idle',token=0,streams=[],socket,ctx,analyser,buf,port,reader,timer,faceLoop;
+let samples=[],events=[],baseline={},plan=[],idx=0,t0,begin,first,answer,rt,consented=null,lastFace={},pulse={},raw=[],lastPacket,errors=[],lastWarning='';
+function draw(data){
+ let last=data.at(-1)||{},end=last.t||0;
+ for(const [key,,unit,color,low,high,precision] of defs){
+  let canvas=charts[key],w=canvas.clientWidth,h=canvas.clientHeight;
+  canvas.width=w*2;canvas.height=h*2;
+  const c=canvas.getContext('2d');c.scale(2,2);c.strokeStyle='#264351';c.lineWidth=.8;c.beginPath();
+  for(let j=0;j<=10;j++){c.moveTo(w*j/10,0);c.lineTo(w*j/10,h)}
+  for(let j=0;j<=4;j++){c.moveTo(0,j*h/4);c.lineTo(w,j*h/4)}c.stroke();
+  const y=v=>Math.min(h-2,Math.max(2,h-2-(h-4)*(v-low)/(high-low)));
+  if(Number.isFinite(baseline[key])){c.strokeStyle='#7f9da8';c.setLineDash([4,5]);c.beginPath();c.moveTo(0,y(baseline[key]));c.lineTo(w,y(baseline[key]));c.stroke();c.setLineDash([])}
+  c.beginPath();c.strokeStyle=color;c.lineWidth=2;c.lineJoin='round';let prev;
+  for(const p of data){
+   if(p.t<end-20||!Number.isFinite(p[key])){prev=undefined;continue}
+   const x=w*(1+(p.t-end)/20);
+   if(prev==null||p.t-prev>.35)c.moveTo(x,y(p[key]));else c.lineTo(x,y(p[key]));
+   prev=p.t;
+  }c.stroke();
+  $('n'+key).textContent=Number.isFinite(last[key])?last[key].toFixed(precision):'—';
+  $('s'+key).textContent=Number.isFinite(baseline[key])?'Base '+baseline[key].toFixed(precision):Number.isFinite(last[key])?'':'Unavailable';
+ }
+}
+function status(id,msg){$(id).textContent=msg}
+function warn(msg){if(msg===lastWarning)return;lastWarning=msg;errors.push({at:new Date().toISOString(),msg});status('notice',msg)}
+function idle(isDemo){
+ demo=isDemo;state='idle';$('demo').setAttribute('aria-pressed',demo);$('live').setAttribute('aria-pressed',!demo);
+ $('demo').disabled=$('live').disabled=false;
+ status('phase','Session guide');status('time','00:00');$('progress').style.width=0;
+ status('subtitle',demo?'Explore a guided session with generated signals. No devices required.':'Choose your devices and follow the prompts. Processing stays on this computer.');
+ status('task',demo?'Try a guided session':'Ready for calibration');
+ status('guide',demo?'See how a baseline, a memory task and a timed calculation appear together in a 35-second demo.':'Start with one minute of quiet rest. Then read aloud, complete two short tasks and return to rest.');
+ status('source',demo?'Simulated preview':'Devices off');$('source').className=demo?'tag demo':'tag';
+ status('start',demo?'Run demo':'Set up live devices');$('start').hidden=false;$('controls').hidden=true;
+ status('face',demo?'Simulated':localFace?'Off':'Requires local service');status('mic',demo?'Simulated':'Off');status('pulse',demo?'Simulated':'Optional USB');
+ status('notice','');status('note','');status('history','Session timeline');status('choices','');status('rows','');
+ $('empty').hidden=false;$('json').disabled=$('csv').disabled=true;draw(demo?preview:[]);
+}
+function sequence(){
+ let words=['Harbor','Willow','Meadow','Copper','Lantern'];
+ function shuffle(a){for(let i=a.length-1;i>0;i--){let j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+ const target=shuffle([...words])[0],a=12+Math.floor(Math.random()*12),b=4+Math.floor(Math.random()*6),n=a+b;
+ return [
+ ['Quiet baseline','Rest quietly','Sit comfortably and keep your head and hand still.',demo?6:60,0],
+ ['Neutral speech','Read this aloud','“The path around the lake passes a wooden bench and a row of tall trees.”',demo?6:15,1],
+ ['Memory cue',target,'Remember this word. It will disappear in a moment.',demo?3:5,0],
+ ['Timed arithmetic',a+' + '+b+' = ?','Select your answer before the timer ends.',demo?7:15,3,shuffle([n-2,n-1,n,n+1].map(String)),String(n)],
+ ['Recognition','Which word did you see?','Select the word you were asked to remember.',demo?7:15,2,shuffle(words),target],
+ ['Recovery','Return to rest','Relax and stay quiet until the timer ends.',demo?6:20,0]
+ ];
+}
+function step(){
+ const [name,title,guide,seconds,,options]=plan[idx];begin=performance.now();first=samples.length;answer=null;rt=null;
+ status('phase',(idx+1)+' / '+plan.length+'   ·   '+name);status('task',title);status('guide',guide);status('choices','');
+ $('skip').disabled=idx===0||idx===plan.length-1;
+ for(const choice of options||[]){
+  const b=document.createElement('button');b.textContent=choice;
+  b.onclick=()=>{const elapsed=(performance.now()-begin)/1000;if(elapsed>seconds||answer!==null)return;
+   answer=choice;rt=+elapsed.toFixed(3);status('choices','');status('guide','Answer recorded. Wait for the next prompt.')};$('choices').append(b)
+ }
+}
+function summarize(block,sec){
+ const avg={},coverage={};
+ for(const k of keys){
+  const vals=block.map(p=>p[k]).filter(Number.isFinite);
+  coverage[k]=Math.min(1,vals.length/Math.max(1,Math.round(sec*10)));
+  avg[k]=coverage[k]>=.5&&vals.length>=5?mean(vals):null;
+ }
+ return {avg,coverage}
+}
+function delta(value,base){return Number.isFinite(value)&&Number.isFinite(base)?value-base:null}
+function complete(reason='finished'){
+ if(state!=='run')return;
+ const [name,title,,dur,,options,expected]=plan[idx],elapsed=(performance.now()-begin)/1000;
+ const {avg,coverage}=summarize(samples.slice(first),Math.max(elapsed,reason==='finished'?dur:0));
+ if(idx===0&&reason==='finished'){
+   baseline=avg;
+   if(!demo){
+    let missing=[];
+    if(consented.camera&&avg.eye==null)missing.push('camera');
+    if(consented.mic&&avg.audio==null)missing.push('microphone');
+    if(consented.serial&&avg.hr==null)missing.push('pulse');
+    if(missing.length)warn('Insufficient baseline for '+missing.join(', ')+'. Those changes are unavailable.');
+   }
+ }
+ const change=Object.fromEntries(keys.map(k=>[k,idx===0?null:delta(avg[k],baseline[k])]));
+ const e={name,title,options,expected,answer,correct:answer===null?null:answer===expected,latency_s:rt,start_s:(begin-t0)/1000,duration_s:elapsed,reason,avg,coverage,change};
+ events.push(e);renderRows();
+ if(idx===0&&!keys.some(k=>Number.isFinite(baseline[k]))&&reason==='finished'){
+  warn('Calibration failed. Check the devices, clear this session and try again.');return stop(false)
+ }
+ if(reason==='ended'||++idx>=plan.length)return stop(false);
+ step();
+}
+function tableRows(){
+ return events.map(e=>[e.name,clock(e.start_s),...keys.map((k,i)=>{let d=e.change[k];return d==null?'—':(d>0?'+':'')+d.toFixed(defs[i][6])}),e.answer===null?(e.reason!=='finished'?e.reason:e.options?'No response':'—'):e.answer+(e.correct?' ✓':' ✕')])
+}
+function renderRows(){
+ status('rows','');$('empty').hidden=events.length>0;
+ for(const row of tableRows()){let tr=$('rows').insertRow();row.forEach(x=>tr.insertCell().textContent=x)}
+ status('note','Signed change from quiet rest in bpm, opening ratios and dB. A dash means no comparison. JSON includes sample coverage and task timing.');
+}
+function stop(clear){
+ token++;clearInterval(timer);clearInterval(faceLoop);streams.forEach(s=>s.getTracks().forEach(t=>t.stop()));streams=[];
+ if(reader)reader.cancel().catch(()=>{});else if(port?.readable)port.close().catch(()=>{});
+ port=reader=null;socket?.close();socket=null;ctx?.close().catch(()=>{});ctx=analyser=buf=null;
+ $('video').srcObject=null;$('viewer').hidden=true;lastFace={};pulse={};raw=[];lastPacket=null;
+ $('grant').disabled=true;$('agree').checked=false;
+ if(clear){
+  samples=[];events=[];errors=[];baseline={};lastWarning='';plan=[];answer=rt=null;idx=0;consented=null;
+  idle(demo);return
+ }
+ state='review';$('controls').hidden=true;$('start').hidden=false;status('start','Clear & start over');status('choices','');status('phase','Session review');
+ status('task',idx>=plan.length?'Session complete':'Session ended');status('history','Session report');
+ const tasks=events.filter(e=>e.options),correct=tasks.filter(e=>e.correct).length;
+ status('guide',events.length+' events logged. '+(tasks.length?correct+' of '+tasks.length+' tasks answered correctly. ':'')+'Save your report now or clear the session.');
+ status('time',clock((performance.now()-t0)/1000));status('source',demo?'Simulated report':'Capture stopped');
+ for(const id of ['mic','pulse','face'])status(id,demo?'Simulated':'Off');
+ $('json').disabled=$('csv').disabled=!events.length;draw(samples.slice(-210));
+}
+function tick(){
+ if(state!=='run')return;let now=performance.now(),t=(now-t0)/1000,elapsed=(now-begin)/1000;
+ const dur=plan[idx][3];let p=demo?simulated(t,plan[idx][4]):measurement(t,now);
+ samples.push(p);draw(samples.slice(-210));status('time',clock(Math.max(0,Math.ceil(dur-elapsed))));
+ $('progress').style.width=100*Math.min(1,elapsed/dur)+'%';
+ if(elapsed>=dur)complete();
+}
+function launch(){
+ state='run';idx=0;t0=performance.now();step();$('controls').hidden=false;$('start').hidden=true;
+ $('skip').hidden=$('finish').hidden=false;status('erase',demo?'Clear demo':'Withdraw & clear');
+ status('source',demo?'Simulated':'Live capture');status('subtitle',demo?'All signal traces are simulated. Task answers come from your selections.':'Capture active • Keep this tab visible. Withdraw at any time to clear.');
+ tick();timer=setInterval(tick,100);
+}
+function estimate(rows){
+ if(rows.length<795)return {why:'Collecting 8 s'};
+ const x=rows.slice(-800);
+ if(x.some((r,i)=>i&&Math.abs(r[0]-x[i-1][0]-10)>3))return {why:'Timing gap'};
+ const ir=x.map(r=>r[1]),dc=mean(ir);
+ if(dc<100||Math.min(...ir)<2||Math.max(...ir)>=262143)return {why:'Check contact'};
+ const motion=Math.sqrt([2,3,4].reduce((s,j)=>{const axis=x.map(r=>r[j]),m=mean(axis);return s+mean(axis.map(v=>(v-m)**2))},0));
+ if(motion>.08)return {why:'Excess motion',motion};
+ const y=ir.slice(50,-50).map((v,i)=>v-mean(ir.slice(i,i+101)));
+ const energy=mean(y.map(v=>v*v));
+ if(Math.sqrt(energy)/dc<.0005)return {why:'Weak signal',motion};
+ const ac=[];
+ for(let lag=0;lag<=151;lag++){
+  let a=0,b=0,c=0;
+  for(let i=lag;i<y.length;i++){a+=y[i]*y[i-lag];b+=y[i]**2;c+=y[i-lag]**2}
+  ac.push(a/Math.sqrt(b*c))
+ }
+ const peaks=ac.map((z,i)=>i>=34&&z>ac[i-1]&&z>=ac[i+1]?z:-1);
+ const best=Math.max(...peaks),lag=peaks.findIndex(n=>n>.6&&n>=best*.9);
+ if(lag<0)return {why:'Irregular signal',motion};
+ return {why:'USB • periodic',hr:6000/lag,motion,periodicity:ac[lag]}
+}
+function ingest(line){
+ const s=line.trim().split(',');if(s.length!==5||s.some(v=>!v.trim()))return;
+ const r=s.map(Number);if(!r.every(Number.isFinite))return;
+ raw.push(r);if(raw.length>800)raw.shift();lastPacket=performance.now()
+}
+async function serial(p,id){
+ let rd;
+ try{
+  await p.open({baudRate:115200});if(id!==token)return;
+  port=p;rd=reader=p.readable.getReader();let pending='',decoder=new TextDecoder();
+  while(id===token){
+   let {done,value}=await rd.read();if(done||id!==token)break;
+   const lines=(pending+decoder.decode(value,{stream:true})).split('\n');pending=lines.pop().slice(-128);
+   lines.forEach(ingest)
+  }
+ }catch(e){if(id===token)warn('Serial input unavailable. Check the USB port and data format.')}
+ finally{
+  rd?.releaseLock();if(p.readable)await p.close().catch(()=>{});
+  if(id===token){port=reader=null;pulse={};raw=[];status('pulse','Disconnected');if(state==='run'&&!socket&&!analyser){complete('ended');warn('USB unavailable. Check the connection and retry.')}}
+ }
+}
+function measurement(t,now){
+ let out={t};
+ if(analyser&&ctx.state==='running'&&streams.some(s=>s.getAudioTracks().some(tr=>tr.readyState==='live'&&!tr.muted))){
+  analyser.getFloatTimeDomainData(buf);let rms=Math.sqrt(buf.reduce((s,x)=>s+x*x,0)/buf.length);
+  if(rms>0&&rms<.99)out.audio=20*Math.log10(rms);status('mic',out.audio==null?'Check level':'Active')
+ }else if(analyser)status('mic','Unavailable');
+ if(socket){
+  if(now-lastFace.at<350&&lastFace.count===1){out.eye=lastFace.eye;out.mouth=lastFace.mouth;out.frameAge_ms=now-lastFace.at;status('face','Tracking')}
+  else status('face',now-lastFace.at<350&&lastFace.count>1?'Multiple faces':'No tracking');
+ }
+ if(port){
+  if(!lastPacket||now-lastPacket>400){pulse={why:'No data'};raw=[]}
+  else if(!pulse.at||now-pulse.at>=500)pulse={...estimate(raw),at:now};
+  status('pulse',pulse.why);Object.assign(out,{hr:pulse.hr,motion_g:pulse.motion,periodicity:pulse.periodicity,pulseStatus:pulse.why});
+ }
+ return out;
+}
+function faceFeed(media,id){
+ const video=$('video'),canvas=document.createElement('canvas'),c=canvas.getContext('2d');
+ video.srcObject=media;$('viewer').hidden=false;video.play().catch(()=>{});
+ const ws=socket=new WebSocket('ws://127.0.0.1:8765/face');let busy=false,at;
+ ws.onmessage=e=>{if(id!==token)return;lastFace={...JSON.parse(e.data),at};busy=false};
+ ws.onclose=()=>{if(id===token){clearInterval(faceLoop);socket=null;status('face','Service offline');lastFace={};warn('Face processing stopped. Face readings are unavailable.');media.getTracks().forEach(t=>t.stop());$('viewer').hidden=true}};
+ faceLoop=setInterval(()=>{
+  if(busy||id!==token||ws.readyState!==1||video.readyState<2||media.getVideoTracks()[0].muted)return;
+  busy=true;at=performance.now();canvas.width=640;canvas.height=Math.round(640*video.videoHeight/video.videoWidth);
+  c.drawImage(video,0,0,canvas.width,canvas.height);
+  canvas.toBlob(blob=>{if(id===token&&ws.readyState===1&&blob)ws.send(blob);else busy=false},'image/jpeg',.79);
+ },100)
+}
+async function start(){
+ const id=++token;plan=sequence();$('demo').disabled=$('live').disabled=true;
+ if(demo)return launch();
+ state='connecting';$('consent').close();$('controls').hidden=false;$('skip').hidden=$('finish').hidden=$('start').hidden=true;
+ status('erase','Withdraw & clear');status('task','Connecting devices');status('guide','Allow the selected devices in your browser.');status('notice','');
+ consented={at:new Date().toISOString(),camera:$('useCam').checked,mic:$('useMic').checked,serial:$('usePort').checked};
+ let requestedPort=false;
+ if(consented.serial){
+  try{let device=await navigator.serial.requestPort();if(token!==id)return;requestedPort=true;serial(device,id)}
+  catch{if(token!==id)return;warn('No serial port connected.')}
+ }
+ for(const type of ['mic','camera']){
+  if(!consented[type])continue;
+  let stream;
+  try{
+   stream=await navigator.mediaDevices.getUserMedia(type==='mic'?{audio:{autoGainControl:false,noiseSuppression:false}}:{video:{width:640,height:480}});
+   if(id!==token){stream.getTracks().forEach(t=>t.stop());return}
+   streams.push(stream);
+   if(type==='mic'){
+    const ac=ctx=new AudioContext();await ac.resume();if(id!==token)return;
+    analyser=ac.createAnalyser();analyser.fftSize=2048;buf=new Float32Array(2048);ac.createMediaStreamSource(stream).connect(analyser)
+   }else faceFeed(stream,id)
+  }catch{stream?.getTracks().forEach(t=>t.stop());if(token!==id)return;warn('Could not open '+type+'. Check browser and device permissions.')}
+ }
+ if(id!==token)return;
+ if(!analyser&&!socket&&!port&&!requestedPort){stop(true);status('notice','No devices connected. Check permissions and retry.');return}
+ if(document.hidden){stop(true);return}
+ launch()
+}
+function save(kind){
+ const csv=kind==='csv';
+ let contents=csv?['source,event,start_s,duration_s,pulse_delta_bpm,eye_delta,mouth_delta,audio_delta_db,answer,correct,latency_s,status',
+ ...events.map(e=>[demo?'simulated':'live',e.name,e.start_s,e.duration_s,...keys.map(k=>e.change[k]),e.answer,e.correct,e.latency_s,e.reason].join(','))].join('\r\n'):
+ JSON.stringify({version:1,source:demo?'simulated':'live',consented,units:{t:'seconds',hr:'bpm',eye:'ratio',mouth:'ratio',audio:'dBFS'},baseline,events,errors,samples},null,2);
+ const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([contents],{type:csv?'text/csv':'application/json'}));
+ a.download='Argus-'+(demo?'demo':'live')+'-'+Date.now()+'.'+kind;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000)
+}
+$('demo').onclick=()=>idle(true);$('live').onclick=()=>idle(false);
+$('start').onclick=()=>{
+ if(state==='review')return stop(true);
+ if(demo)return start();
+ $('useCam').disabled=!localFace;$('useCam').checked=localFace;$('usePort').disabled=!navigator.serial;$('usePort').checked=false;
+ $('agree').checked=false;$('grant').disabled=true;
+ status('avail',(localFace?'':'Run the included Python service for camera support. ')+(navigator.serial?'':'USB serial unavailable in this browser.'));
+ $('consent').showModal()
+};
+$('consent').onchange=()=>{$('grant').disabled=!$('agree').checked||!['useMic','useCam','usePort'].some(id=>$(id).checked)};
+$('cancel').onclick=()=>$('consent').close();$('grant').onclick=start;
+$('finish').onclick=()=>complete('ended');$('skip').onclick=()=>complete('skipped');$('erase').onclick=()=>stop(true);
+$('json').onclick=()=>save('json');$('csv').onclick=()=>save('csv');$('help').onclick=()=>$('info').showModal();$('dismiss').onclick=()=>$('info').close();
+window.addEventListener('resize',()=>draw(state==='idle'&&demo?preview:samples.slice(-210)));
+window.addEventListener('pagehide',()=>stop(true));
+document.addEventListener('visibilitychange',()=>{if(document.hidden&&state==='run'&&!demo){complete('ended');warn('Capture stopped because this tab was hidden.')}});
+idle(true);
+
+</script></body></html>

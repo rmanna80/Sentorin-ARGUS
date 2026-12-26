@@ -1,0 +1,8 @@
+# Test, build and release tooling.
+-r requirements.txt
+pytest==9.2.0
+httpx==0.29.0
+playwright==1.66.1
+pypdf==7.4.2
+matplotlib==3.11.2
+pyinstaller==6.22.3

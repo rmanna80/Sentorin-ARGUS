@@ -1,0 +1,16 @@
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+node_modules/
+build/
+desktop/src-tauri/target/
+desktop/src-tauri/gen/
+firmware/**/.pio/
+*.log
+screen.png
+
+# recorded third-party data and derived working files are never committed
+validation/data
+validation/data/
+validation/work/

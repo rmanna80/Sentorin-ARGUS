@@ -1,0 +1,8 @@
+[project]
+name = "argus-service"
+version = "0.2.0"
+description = "ARGUS local processing service (loopback only)"
+requires-python = ">=3.11,<3.13"
+
+[tool.setuptools.packages.find]
+include = ["argus*"]

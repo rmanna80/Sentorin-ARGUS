@@ -1,0 +1,14 @@
+# Runtime dependencies, pinned. The face stack keeps v0.1's exact pins (mediapipe 0.10.21 bundles its
+# FaceMesh model, so nothing is downloaded at run time). Python 3.12 (or 3.11), 64-bit.
+mediapipe==0.10.21
+opencv-contrib-python==4.11.0.86
+numpy==1.26.4
+fastapi==0.115.12
+uvicorn==0.34.2
+websockets==15.0.1
+scipy==1.17.1
+pydantic==2.14.4
+pyserial==3.5
+reportlab==5.2.0
+cryptography==51.0.1
+PyWavelets==1.10.0

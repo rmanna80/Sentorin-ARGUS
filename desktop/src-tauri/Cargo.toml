@@ -1,0 +1,20 @@
+[package]
+name = "argus-desktop"
+version = "0.2.0"
+description = "ARGUS desktop shell: starts the bundled local service and shows its UI"
+edition = "2021"
+rust-version = "1.77"
+
+[build-dependencies]
+tauri-build = { version = "2", features = [] }
+
+[dependencies]
+tauri = { version = "2", features = [] }
+getrandom = "0.2"
+
+[profile.release]
+panic = "abort"
+codegen-units = 1
+lto = true
+opt-level = "s"
+strip = true
